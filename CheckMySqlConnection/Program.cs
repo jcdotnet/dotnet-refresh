@@ -1,23 +1,22 @@
-﻿using MySql.Data.MySqlClient;
+﻿using MySqlConnector;
 
 string connString = "Server=localhost;Database=laboratorio;User ID=root;";
 
-using (MySqlConnection connection = new MySqlConnection(connString))
+using var connection = new MySqlConnection(connString);
+
+try
 {
-    try
-    {
-        connection.Open();
-        Console.WriteLine("¡Conexión establecida con éxito!");
+    connection.Open();
+    Console.WriteLine("¡Conexión establecida con éxito!");
 
-        // Ejemplo de consulta SELECT
-        string sql = "SELECT COUNT(*) FROM usuarios";
-        MySqlCommand cmd = new MySqlCommand(sql, connection);
+    // Ejemplo de consulta SELECT
+    string sql = "SELECT COUNT(*) FROM usuarios";
+    MySqlCommand cmd = new(sql, connection);
 
-        object result = cmd.ExecuteScalar();
-        Console.WriteLine($"Total de filas: {result}");
-    }
-    catch (MySqlException ex)
-    {
-        Console.WriteLine($"Error de conexión: {ex.Message}");
-    }
+    object? result = cmd.ExecuteScalar();
+    Console.WriteLine($"Total de filas: {result}");
+}
+catch (MySqlException ex)
+{
+    Console.WriteLine($"Error de conexión: {ex.Message}");
 }
