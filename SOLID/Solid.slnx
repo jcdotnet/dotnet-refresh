@@ -2,6 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
   </Folder>
+  <Project Path="DIP/DIP.csproj" />
   <Project Path="ISP/ISP.csproj" />
   <Project Path="LSP/LSP.csproj" />
   <Project Path="OCP/OCP.csproj" />
