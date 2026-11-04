@@ -67,8 +67,27 @@ The Product class does not need to know which users are subscribed or how they h
 
 New observer implementations can be introduced without modifying the Product class.
 
-### Observer and Events in C#
+
+### Observer in Modern Frameworks
+
+**.NET**
 
 C# provides a built-in event mechanism that can also be used to implement the Observer pattern.
 
 In this exercise, the pattern was implemented explicitly using interfaces and a collection of observers to understand its underlying structure.
+
+**Angular / RxJS**
+
+RxJS uses the Observer pattern through `Observable`, `Observer` and `Subject`.
+
+- An `Observable` represents a stream of values over time.
+- An `Observer` subscribes to the stream and reacts to emitted values.
+- A `Subject` acts both as an Observable and as an Observer, allowing values to be emitted to multiple subscribers.
+
+Angular uses RxJS extensively for asynchronous operations, HTTP requests and reactive data flows.
+
+**React**
+
+React supports subscription-based integrations through mechanisms such as `useSyncExternalStore`, which allows components to subscribe to external stores and re-render when their data changes.
+
+This is closely related to the Observer pattern, although React's component model is not itself a direct implementation of the GoF pattern.
