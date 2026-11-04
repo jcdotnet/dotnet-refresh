@@ -3,6 +3,7 @@
   <Project Path="Decorator/Decorator.csproj" />
   <Project Path="Facade/Facade.csproj" />
   <Project Path="FactoryMethod/FactoryMethod.csproj" />
+  <Project Path="Observer/Observer.csproj" />
   <Project Path="Singleton/Singleton.csproj" />
   <Project Path="Strategy/Strategy.csproj" />
 </Solution>
