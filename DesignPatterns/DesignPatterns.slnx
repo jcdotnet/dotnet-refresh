@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Adapter/Adapter.csproj" />
+  <Project Path="Builder/Builder.csproj" Id="3a280359-1a13-467e-ade3-90de6535e16b" />
   <Project Path="Decorator/Decorator.csproj" />
   <Project Path="Facade/Facade.csproj" />
   <Project Path="FactoryMethod/FactoryMethod.csproj" />
