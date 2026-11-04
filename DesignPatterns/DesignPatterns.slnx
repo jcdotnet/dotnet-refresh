@@ -6,6 +6,7 @@
   <Project Path="Facade/Facade.csproj" />
   <Project Path="FactoryMethod/FactoryMethod.csproj" />
   <Project Path="Observer/Observer.csproj" />
+  <Project Path="Prototype/Prototype.csproj" Id="5c0671ec-da00-4a4f-a5fb-dfb3e4f69ce2" />
   <Project Path="Proxy/Proxy.csproj" Id="f8899029-78ae-48a0-bf11-568102c865e4" />
   <Project Path="Singleton/Singleton.csproj" />
   <Project Path="Strategy/Strategy.csproj" />
