@@ -1,0 +1,5 @@
+@CsvImportDemo_HostAddress = http://localhost:5184
+
+### 400 Bad Request (no file)
+POST {{CsvImportDemo_HostAddress}}/api/CsvImport
+Accept: application/json
