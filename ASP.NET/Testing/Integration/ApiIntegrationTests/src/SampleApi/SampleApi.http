@@ -1,0 +1,58 @@
+@SampleApi_HostAddress = http://localhost:5210
+
+### GET all products (200)
+GET {{SampleApi_HostAddress}}/api/products
+Accept: application/json
+
+### GET product (200)
+GET {{SampleApi_HostAddress}}/api/products/1
+Accept: application/json
+
+### GET Product (404)
+GET {{SampleApi_HostAddress}}/api/products/999
+Accept: application/json
+
+### POST (201)
+POST {{SampleApi_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "Laptop description",
+  "price": 1200.50,
+  "stock": 10
+}
+
+### PUT (204)
+PUT {{SampleApi_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Updated Product",
+  "description": "Updated description",
+  "price": 150,
+  "stock": 25
+}
+
+### PUT (404)
+PUT {{SampleApi_HostAddress}}/api/products/999
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "Laptop",
+  "description": "Updated Laptop description,
+  "price": 1550.00,
+  "stock": 5
+}
+
+### GET products 
+GET {{SampleApi_HostAddress}}/api/products
+Accept: application/json
+
+### DELETE (204)
+DELETE {{SampleApi_HostAddress}}/api/products/1
+
+### DELETE -(404)
+DELETE {{SampleApi_HostAddress}}/api/products/999
