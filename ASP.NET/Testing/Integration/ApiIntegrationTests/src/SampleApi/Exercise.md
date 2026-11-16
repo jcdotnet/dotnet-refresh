@@ -4,7 +4,8 @@
 
 Build a RESTful ASP.NET Core Web API that manages a product catalog.
 
-The API will be developed incrementally and will later be used to implement integration tests using `WebApplicationFactory`.
+The API will be developed incrementally and will later be used 
+to implement integration tests using `WebApplicationFactory`.
 
 ## Step 1 — Create the Product model
 
@@ -65,7 +66,7 @@ Register `IProductService` and `ProductService` in the ASP.NET Core dependency i
 
 Requirements:
 
-- Use the appropriate service lifetime.
+- Use the appropriate service lifetime (JC: Singleton to preserve the in-memory collection across requests)
 - Register the interface against its implementation.
 - Do not instantiate ProductService manually.
 
@@ -103,3 +104,47 @@ Additional requirements:
 - Do not implement validation yet.
 - Do not access the in-memory collection directly from the controller.
 - Delegate all operations to IProductService.
+
+## Step 6 — Introduce Entity Framework Core
+
+Replace the in-memory product collection with database persistence using Entity Framework Core.
+
+Requirements:
+
+- Install the required EF Core packages.
+- Create an `AppDbContext` class.
+- Register `AppDbContext` in the dependency injection container using SQLite as the database provider.
+- Replace the in-memory collection in `ProductService` with EF Core operations.
+- Use asynchronous database operations.
+- Configure the appropriate service lifetime (JC: Scoped to match the DBContext lifetime)
+
+Do not introduce DTOs, validation or additional business logic yet.
+
+
+## Step 7 – Create and apply EF Core migrations
+
+**Objective:** Create the database schema based on the current EF Core model.
+
+1. Install the EF Core CLI tools, if they are not already installed:
+
+   ```powershell
+   dotnet tool install --global dotnet-ef
+   ```
+
+2. Create the initial migration:
+
+   ```powershell
+   dotnet ef migrations add InitialCreate --output-dir Data/Migrations
+   ```
+
+3. Apply the migration to the database:
+
+   ```powershell
+   dotnet ef database update
+   ```
+
+4. Verify that the SQLite database file has been created and contains the `Products` table.
+
+**Notes:**
+- `migrations add` generates the migration files describing the changes required in the database schema.
+- `database update` applies those changes to the database.

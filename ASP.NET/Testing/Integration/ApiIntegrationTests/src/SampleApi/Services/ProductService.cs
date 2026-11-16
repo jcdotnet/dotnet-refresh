@@ -1,62 +1,58 @@
-﻿using SampleApi.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using SampleApi.Data;
+using SampleApi.Models;
 
 namespace SampleApi.Services;
 
-public class ProductService : IProductService
+public class ProductService(AppDbContext context) : IProductService
 {
-    private int _id = 1; 
-    private readonly List<Product> _products = [
-        new Product() {
-            Id = 1,
-            Name = "Product 1",
-            Description = "Description of product 1",
-            Price = 100,
-            Stock = 100,
-        }
-    ]; 
-    public Task<Product> Create(Product product)
+    public async Task<Product> Create(Product product)
     {
-        _id++;
-        product.Id = _id;
-        _products.Add(product);
+        context.Products.Add(product);
 
-        return Task.FromResult<Product>(product);
+        // We let exceptions to propagate
+        // It will be and be handled by the global exception middleware
+        await context.SaveChangesAsync();
+
+        return product;
     }
 
-    public Task<IEnumerable<Product>> GetAllProducts()
+    public async Task<IEnumerable<Product>> GetAllProducts()
     {
-        return Task.FromResult<IEnumerable<Product>>(_products);
+        return await context.Products.ToListAsync();
     }
 
-    public Task<Product?> GetProduct(int productId)
+    public async Task<Product?> GetProduct(int productId)
     {
-        var product = _products.Find(p => productId == p.Id);
-
-        return Task.FromResult < Product?> (product);
+        return await context.Products.FindAsync(productId);
     }
 
-    public Task<bool> Modify(Product product)
+    public async Task<bool> Modify(Product product)
     {
-        var fromList = _products.Find(p => product.Id == p.Id);
+        var fromList = await context.Products.FindAsync(product.Id);
 
-        if (fromList == null) return Task.FromResult(false);
+        if (fromList == null) return false;
 
         fromList.Name = product.Name;
         fromList.Description = product.Description;
         fromList.Price = product.Price;
         fromList.Stock = product.Stock;
 
-        return Task.FromResult(true);
+        await context.SaveChangesAsync();
+
+        return true;
     }
 
-    public Task<bool> Remove(int productId)
+    public async Task<bool> Remove(int productId)
     {
-        var fromList = _products.Find(p => productId == p.Id);
+        var fromList = await context.Products.FindAsync(productId);
 
-        if (fromList == null) return Task.FromResult(false);
+        if (fromList == null) return false;
 
-        _products.Remove(fromList);
+        context.Products.Remove(fromList);
 
-        return Task.FromResult(true);
+        await context.SaveChangesAsync();
+
+        return true;
     }
 }
