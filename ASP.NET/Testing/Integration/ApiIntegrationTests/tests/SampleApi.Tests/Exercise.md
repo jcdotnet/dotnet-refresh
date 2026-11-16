@@ -313,3 +313,12 @@ Create a new test class named `FakeProductServiceTests`.
 ### Expected result
 
 A passing integration test demonstrating that the API uses FakeProductService instead of ProductService.
+
+## Task – Update integration tests after EF Core implementation
+
+**Objective:** Verify that the existing integration tests still work after replacing the in-memory service implementation with EF Core and SQLite.
+
+1. Run the existing integration tests.
+2. Identify and fix any failing tests caused by the changes in the API.
+3. Update `CustomWebApplicationFactory` to use an isolated SQLite in-memory database for testing.
+4. Run the tests again and verify that all existing tests pass.

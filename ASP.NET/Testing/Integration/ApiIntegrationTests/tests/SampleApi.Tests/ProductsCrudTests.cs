@@ -1,4 +1,5 @@
-﻿using SampleApi.Models;
+﻿using Microsoft.AspNetCore.Components.Routing;
+using SampleApi.Models;
 using SampleApi.Tests.Factories;
 using System.Net;
 
@@ -25,7 +26,11 @@ public class ProductsCrudTests
     [Fact]
     public async Task GetById_ReturnsProduct()
     {
-        var response = await _client.GetAsync("/api/products/1");
+        var postResponse = await PostProductAsync();
+
+        Assert.Equal(HttpStatusCode.Created, postResponse.StatusCode);
+
+        var response = await _client.GetAsync(postResponse.Headers.Location);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
@@ -33,7 +38,7 @@ public class ProductsCrudTests
 
         Assert.NotNull(product);
         Assert.Equal(1, product.Id);
-        Assert.Equal("Product 1", product.Name);
+        Assert.Equal("Laptop", product.Name);
     }
 
     [Fact]
@@ -47,22 +52,14 @@ public class ProductsCrudTests
     [Fact]
     public async Task CreateAndRetrieveProduct()
     {
-        var createdProduct = new Product()
-        {
-            Name = "Laptop",
-            Description = "Development laptop",
-            Price = 1200.50m,
-            Stock = 10
-        };
-        var httpContent = JsonContent.Create(createdProduct);
-        var postResponse = await _client.PostAsync("/api/products/", httpContent);
+        var postResponse = await PostProductAsync();
 
         Assert.Equal(HttpStatusCode.Created, postResponse.StatusCode);
 
         var location = postResponse.Headers.Location;
 
         Assert.NotNull(location);
-        Assert.Contains("/api/products/2", location?.OriginalString, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("/api/products/1", location?.OriginalString, StringComparison.OrdinalIgnoreCase);
 
         var getResponse = await _client.GetAsync(location);
 
@@ -78,20 +75,27 @@ public class ProductsCrudTests
     [Fact]
     public async Task UpdateAndRetrieveProduct()
     {
+        var postResponse = await PostProductAsync();
+
+        Assert.Equal(HttpStatusCode.Created, postResponse.StatusCode);
+
+        var location = postResponse.Headers.Location;
+        Assert.NotNull(location);
+
         var updatedProduct = new Product()
         {
-            Id = 1,
+            Id = int.Parse(location.Segments.Last()),
             Name = "Updated",
             Description = "Updated description",
             Price = 150.50m,
             Stock = 10
         };
         var httpContent = JsonContent.Create(updatedProduct);
-        var putResponse = await _client.PutAsync("/api/products/1", httpContent);
+        var putResponse = await _client.PutAsync(location, httpContent);
 
         Assert.Equal(HttpStatusCode.NoContent, putResponse.StatusCode);
 
-        var getResponse = await _client.GetAsync("/api/products/1");
+        var getResponse = await _client.GetAsync(location);
 
         Assert.Equal(HttpStatusCode.OK, getResponse.StatusCode);
 
@@ -105,12 +109,30 @@ public class ProductsCrudTests
     [Fact]
     public async Task DeleteProductAndVerifyItDoesNotExist()
     {
-        var deleteResponse = await _client.DeleteAsync("/api/products/1");
+        var postResponse = await PostProductAsync();
+
+        Assert.Equal(HttpStatusCode.Created, postResponse.StatusCode);
+
+        var deleteResponse = await _client.DeleteAsync(postResponse.Headers.Location);
 
         Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
 
-        var getResponse = await _client.GetAsync("/api/products/1");
+        var getResponse = await _client.GetAsync(postResponse.Headers.Location);
 
         Assert.Equal(HttpStatusCode.NotFound, getResponse.StatusCode);
+    }
+
+    private async Task<HttpResponseMessage> PostProductAsync()
+    {
+        var product = new Product()
+        {
+            Name = "Laptop",
+            Description = "Development laptop",
+            Price = 1200.50m,
+            Stock = 10
+        };
+        var httpContent = JsonContent.Create(product);
+        return await _client.PostAsync("/api/products/", httpContent);
+
     }
 }
