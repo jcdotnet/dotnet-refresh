@@ -1,0 +1,1 @@
+Recipe to check connectivity and run queries against a MySQL database using ADO.NET.
