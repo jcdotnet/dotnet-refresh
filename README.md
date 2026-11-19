@@ -1,4 +1,6 @@
-# A repository to refresh my C# and .NET knowledge
+# dotnet-refresh
+
+A repository to refresh my **C# and .NET** knowledge
 
 I created this repository to revisit concepts I already know, refresh my .NET Framework knowledge and see how familiar concepts are implemented in modern .NET. And simply because, as a lifelong learner, I enjoy it! 
 
