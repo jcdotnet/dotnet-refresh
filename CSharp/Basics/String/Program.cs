@@ -33,5 +33,8 @@ StringDemo.ValidationAndFormattingDemo();
 Console.WriteLine("LINQ");
 StringDemo.StringLinqDemo();
 
+Console.WriteLine("Comparison with char arrays");
+StringVsCharArrayDemo.RunDemo(); 
+
 Console.WriteLine("String Builder");
 StringBuilderDemo.RunDemo();
