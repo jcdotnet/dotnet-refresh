@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CheckMySqlConnection/CheckMySqlConnection.csproj" />
+  <Project Path="CheckSqlServerConnection/CheckSqlServerConnection.csproj" Id="4d94c8c8-7497-4ec2-96e8-6a9319c04d93" />
+</Solution>
