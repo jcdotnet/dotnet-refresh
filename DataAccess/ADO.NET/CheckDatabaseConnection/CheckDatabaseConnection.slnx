@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="CheckMySqlConnection/CheckMySqlConnection.csproj" />
+  <Project Path="CheckPostgreSqlConnection/CheckPostgreSqlConnection.csproj" Id="423b3591-00d5-412b-9063-d84874c401dc" />
   <Project Path="CheckSqlServerConnection/CheckSqlServerConnection.csproj" Id="4d94c8c8-7497-4ec2-96e8-6a9319c04d93" />
 </Solution>

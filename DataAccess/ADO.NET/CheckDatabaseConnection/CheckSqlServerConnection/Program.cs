@@ -18,7 +18,7 @@ try
         using var command = new SqlCommand("SELECT 'Hello World' AS Message; ", connection);
 
         // Returns the first column of the first row in the result set (e.g. COUNT, MAX, etc)
-        Console.WriteLine(command.ExecuteScalar()); 
+        Console.WriteLine(await command.ExecuteScalarAsync()); 
     }
 
     // Creating, inserting and retrieving
@@ -34,7 +34,7 @@ try
 
         using var command = new SqlCommand(createTableQuery, connection);
 
-        command.ExecuteNonQuery(); // Returns affected rows
+        await command.ExecuteNonQueryAsync(); // Returns affected rows
     }
     {
         var insertQuery = "INSERT INTO dbo.Users (Name, Email) VALUES (@Name, @Email);";
@@ -43,7 +43,7 @@ try
         command.Parameters.Add("@Name", SqlDbType.NVarChar, 100).Value = "John Doe";
         command.Parameters.Add("@Email", SqlDbType.NVarChar, 255).Value = "john@example.com";
 
-        command.ExecuteNonQuery(); // Returns affected rows
+        await command.ExecuteNonQueryAsync(); // Returns affected rows
     }
 
     {
@@ -51,7 +51,7 @@ try
 
         using var command = new SqlCommand(selectAllQuery, connection);
 
-        using var reader = command.ExecuteReader(); // Returns Reader
+        using var reader = await command.ExecuteReaderAsync(); // Returns Reader
 
         while (reader.Read())
         {
@@ -70,7 +70,7 @@ try
 
         command.Parameters.Add("@Id", SqlDbType.Int).Value = 1;
 
-        using var reader = command.ExecuteReader();
+        using var reader = await command.ExecuteReaderAsync();
 
         if (reader.Read())
         {
@@ -86,7 +86,7 @@ try
     {
         using var command = new SqlCommand("TRUNCATE TABLE dbo.Users;", connection);
 
-        command.ExecuteNonQuery();
+        await command.ExecuteNonQueryAsync();
     }
 
 }
