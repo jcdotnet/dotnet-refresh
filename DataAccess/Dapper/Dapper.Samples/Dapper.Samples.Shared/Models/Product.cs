@@ -1,4 +1,4 @@
-﻿namespace Dapper.Queries.Models;
+﻿namespace Dapper.Samples.Shared.Models;
 
 public class Product
 {

@@ -1,4 +1,4 @@
-﻿using Dapper.Queries.Models;
+﻿using Dapper.Samples.Shared.Models;
 using Microsoft.Data.Sqlite;
 using System.Data;
 

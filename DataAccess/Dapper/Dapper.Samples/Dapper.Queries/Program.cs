@@ -1,6 +1,6 @@
 ﻿using Dapper.Queries.Commands;
-using Dapper.Queries.Data;
 using Dapper.Queries.Queries;
+using Dapper.Samples.Shared.Data;
 using Microsoft.Data.Sqlite;
 
 Console.WriteLine("Dapper!");

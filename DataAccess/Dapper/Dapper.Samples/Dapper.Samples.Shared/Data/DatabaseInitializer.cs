@@ -1,7 +1,7 @@
-﻿using Dapper.Queries.Models;
+﻿using Dapper.Samples.Shared.Models;
 using Microsoft.Data.Sqlite;
 
-namespace Dapper.Queries.Data;
+namespace Dapper.Samples.Shared.Data;
 
 public class DatabaseInitializer
 {

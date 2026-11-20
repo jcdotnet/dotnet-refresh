@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Dapper.Queries/Dapper.Queries.csproj" />
+  <Project Path="Dapper.Samples.Shared/Dapper.Samples.Shared.csproj" />
+  <Project Path="Dapper.Transactions/Dapper.Transactions.csproj" Id="200642f3-e81f-4d47-a126-ef95fc0dee19" />
 </Solution>
