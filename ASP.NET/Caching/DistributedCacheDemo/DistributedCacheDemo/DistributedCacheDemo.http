@@ -1,0 +1,61 @@
+@DistributedCacheDemo_HostAddress = http://localhost:5199
+
+GET {{DistributedCacheDemo_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### Cache - Store
+
+POST	{{DistributedCacheDemo_HostAddress}}/api/cache/demo:message
+Content-Type: application/json
+
+{
+    "value": "Hello from Redis"
+}
+
+### Cache - Retrieve
+
+GET	{{DistributedCacheDemo_HostAddress}}/api/cache/demo:message
+
+### Cache - Remove
+
+DELETE {{DistributedCacheDemo_HostAddress}}/api/cache/demo:message
+
+### Products - Get (1)
+
+GET {{DistributedCacheDemo_HostAddress}}/api/products/1
+Accept: application/json
+
+### Products - Get (5)
+
+GET {{DistributedCacheDemo_HostAddress}}/api/products/5
+Accept: application/json
+
+### Products - Update (5)
+
+PUT {{DistributedCacheDemo_HostAddress}}/api/products/5
+Content-Type: application/json
+
+{
+    "Name": "Earphones",
+    "Price": 29.99
+}
+
+### Products - Get (5) - Cache Miss
+
+GET {{DistributedCacheDemo_HostAddress}}/api/products/5
+Content-Type: application/json
+
+### Products - Get (5) - Cache Hit
+
+GET {{DistributedCacheDemo_HostAddress}}/api/products/5
+Content-Type: application/json
+
+### Products - Delete (5)
+
+DELETE {{DistributedCacheDemo_HostAddress}}/api/products/5
+Content-Type: application/json
+
+### Products - Get (5) - Not Found
+
+GET {{DistributedCacheDemo_HostAddress}}/api/products/5
+Content-Type: application/json
