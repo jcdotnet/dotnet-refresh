@@ -1,0 +1,16 @@
+@AzureServiceBusDemo.Producer_HostAddress = http://localhost:5116
+
+GET {{AzureServiceBusDemo.Producer_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+POST {{AzureServiceBusDemo.Producer_HostAddress}}/api/orders/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "content": "Order #1001"
+}
+
+###

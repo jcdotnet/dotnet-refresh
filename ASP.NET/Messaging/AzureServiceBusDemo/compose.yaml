@@ -1,0 +1,35 @@
+services:
+  emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    ports:
+      # AMQP: RabbitMQ also uses port 5672 by default
+      # If both projects need to run simultaneously, change RabbitMQ's host port to 5673      
+      - "5672:5672" # AMQP 
+      - "5300:${EMULATOR_HTTP_PORT:-5300}" # management and health-check API
+    environment:
+      SQL_SERVER: mssql  
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      ACCEPT_EULA: "Y"
+      SQL_WAIT_INTERVAL: ${SQL_WAIT_INTERVAL:-15}
+      EMULATOR_HTTP_PORT: ${EMULATOR_HTTP_PORT:-5300}
+    volumes:
+      - "${CONFIG_PATH}:/ServiceBus_Emulator/ConfigFiles/Config.json"
+    depends_on:
+      - mssql
+    networks:
+      -  servicebus-network
+        
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    #ports:
+    #  - 1433:1433 
+    #  no port mapping is required
+    #  the emulator communicates with SQL Server through the internal Docker network
+    networks:
+      -  servicebus-network
+    
+networks:
+       servicebus-network:

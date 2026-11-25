@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path=".env.example" />
+    <File Path="compose.yaml" />
+    <File Path="Exercise.md" />
+  </Folder>
+  <Folder Name="/Solution Items/emulator/">
+    <File Path="emulator/Config.json" />
+  </Folder>
+  <Project Path="AzureServiceBusDemo.Consumer/AzureServiceBusDemo.Consumer.csproj" />
+  <Project Path="AzureServiceBusDemo.Contracts/AzureServiceBusDemo.Contracts.csproj" />
+  <Project Path="AzureServiceBusDemo.Producer/AzureServiceBusDemo.Producer.csproj" />
+</Solution>
