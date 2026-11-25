@@ -1,0 +1,26 @@
+@RabbitMQDemo.Producer_HostAddress = http://localhost:5254
+
+GET {{RabbitMQDemo.Producer_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+POST {{RabbitMQDemo.Producer_HostAddress}}/api/messages
+Accept: application/json
+Content-Type: application/json
+
+{
+  "content": "Hello from RabbitMQ"
+}
+
+###
+
+POST {{RabbitMQDemo.Producer_HostAddress}}/api/messages/order.created
+Accept: application/json
+Content-Type: application/json
+
+{
+  "content": "A new order has been created"
+}
+
+###

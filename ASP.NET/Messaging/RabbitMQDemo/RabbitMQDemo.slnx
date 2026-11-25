@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+    <File Path="Exercise.md" />
+  </Folder>
+  <Project Path="RabbitMQDemo.Consumer/RabbitMQDemo.Consumer.csproj" />
+  <Project Path="RabbitMQDemo.Contracts/RabbitMQDemo.Contracts.csproj" />
+  <Project Path="RabbitMQDemo.Producer/RabbitMQDemo.Producer.csproj" />
+</Solution>
