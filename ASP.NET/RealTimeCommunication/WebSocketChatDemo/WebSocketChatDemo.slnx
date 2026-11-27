@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Exercise.md" />
+  </Folder>
+  <Project Path="WebSocketChatDemo/WebSocketChatDemo.csproj" />
+</Solution>

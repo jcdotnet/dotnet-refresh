@@ -1,0 +1,11 @@
+@WebSocketChatDemo_HostAddress = http://localhost:5232
+
+GET {{WebSocketChatDemo_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### Should return 400 Bad Request (not a WebSocket upgrade request)
+
+GET {{WebSocketChatDemo_HostAddress}}/api/chat/ws
+Accept: application/json
+
+###
