@@ -2,6 +2,7 @@
 Console.WriteLine("Types in C#");
 // Value types
 // https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types
+// https://learn.microsoft.com/en-us/dotnet/api/system.valuetype
 // primitive types are value types and built-in single types
 // primitive types are the most basic data types that are directly supported by the language
 
