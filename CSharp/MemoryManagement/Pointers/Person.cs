@@ -1,4 +1,4 @@
-﻿namespace ClassLibrary
+﻿namespace Pointers
 {
     public class Person
     {

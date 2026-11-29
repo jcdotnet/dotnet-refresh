@@ -1,5 +1,7 @@
-﻿//  Memory management is handled by the Common Language Runtime (CLR)
-using ClassLibrary;
+﻿using Pointers;
+
+// Memory addresses and pointers in C#
+// The CLR manages memory, but unsafe code allows direct pointer access
 
 var person = new Person() { FirstName = "John", LastName = "Doe" }; // pointer to person
 
