@@ -1,0 +1,34 @@
+@SecureApiDemo.Jwt.Api_HostAddress = https://localhost:7122
+
+GET {{SecureApiDemo.Jwt.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### POST 401 UnAuthorized
+POST {{SecureApiDemo.Jwt.Api_HostAddress}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "11235"
+}
+
+### POST 200 OK
+# @name login
+POST {{SecureApiDemo.Jwt.Api_HostAddress}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+### GET 401 UnAuthorized
+GET {{SecureApiDemo.Jwt.Api_HostAddress}}/api/users/message
+
+### GET 200 OK
+GET {{SecureApiDemo.Jwt.Api_HostAddress}}/api/users/message
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### GET 200 OK
+GET {{SecureApiDemo.Jwt.Api_HostAddress}}/api/users/me
+Authorization: Bearer {{login.response.body.$.accessToken}}

@@ -3,8 +3,12 @@
   <Folder Name="/exercises/Cookies/">
     <File Path="exercises/Cookies/Exercise.md" />
   </Folder>
+  <Folder Name="/exercises/Jwt/">
+    <File Path="exercises/Jwt/Exercise.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/SecureApiDemo.Cookies.Api/SecureApiDemo.Cookies.Api.csproj" />
+    <Project Path="src/SecureApiDemo.Jwt.Api/SecureApiDemo.Jwt.Api.csproj" Id="4cc0c8dd-c75c-428f-bb31-e0000a0935e0" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SecureApiDemo.Tests/SecureApiDemo.Tests.csproj" />
