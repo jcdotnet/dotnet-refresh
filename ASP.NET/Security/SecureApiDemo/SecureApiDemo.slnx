@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/exercises/" />
+  <Folder Name="/exercises/Cookies/">
+    <File Path="exercises/Cookies/Exercise.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SecureApiDemo.Cookies.Api/SecureApiDemo.Cookies.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SecureApiDemo.Tests/SecureApiDemo.Tests.csproj" />
+  </Folder>
+</Solution>

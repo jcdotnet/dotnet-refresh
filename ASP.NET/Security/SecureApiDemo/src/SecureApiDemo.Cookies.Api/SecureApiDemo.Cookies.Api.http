@@ -1,0 +1,38 @@
+@SecureApiDemo.Cookies.Api_HostAddress = http://localhost:5282
+
+GET {{SecureApiDemo.Cookies.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### 401 Unauthorized
+
+POST {{SecureApiDemo.Cookies.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "john",
+  "password": "123456"
+}
+
+### POST 200 (Response Headers -> Set-Cookie: SecureApi.Auth=)
+
+POST {{SecureApiDemo.Cookies.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+### POST 200 (Response Headers -> Set-Cookie: SecureApi.Auth=;)
+
+POST {{SecureApiDemo.Cookies.Api_HostAddress}}/api/auth/logout
+
+### 200 / 401 (Request Headers -> Cookie: SecureApi.Auth=..)
+### Tip: Use Postman to inspect the request headers (Cookie)
+
+GET {{SecureApiDemo.Cookies.Api_HostAddress}}/api/users/message
+Accept: application/json
+
+###
+
+
