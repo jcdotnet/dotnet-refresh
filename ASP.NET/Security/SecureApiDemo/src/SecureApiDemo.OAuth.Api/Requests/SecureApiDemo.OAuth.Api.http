@@ -1,0 +1,20 @@
+@SecureApiDemo.OAuth.Api_HostAddress = https://localhost:7210
+
+GET {{SecureApiDemo.OAuth.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### GET 200
+
+GET {{SecureApiDemo.OAuth.Api_HostAddress}}/api/users/public
+Accept: application/json
+
+### GET 200 / 401
+
+# Replace with a valid access token issued by Keycloak.
+@SAccessToken = 
+
+GET {{SecureApiDemo.OAuth.Api_HostAddress}}/api/users/message
+Accept: application/json
+Authorization: Bearer {{AccessToken}}
+
+###

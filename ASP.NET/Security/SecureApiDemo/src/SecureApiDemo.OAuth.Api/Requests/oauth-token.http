@@ -1,0 +1,26 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+# Token exchange:
+# Exchange the authorization code received from Keycloak for tokens
+
+@KeycloakUrl = http://localhost:8080
+@Realm = SecureApiDemo
+@ClientId = secure-api-demo-client
+@RedirectUri = http://localhost:8765/callback
+
+# Values obtained during the authorization flow
+# Authorization code received in the callback URL after logging in to Keycloak
+@AuthorizationCode = e2576a0b-eec2-9dec-02b1-63cbfcb61300.OlxHDhJIK83c46RiO9oLJUNj.d760f0bf-2acb-4f02-8166-a191ce8b7d10
+# Original Code Verifier generated during the PKCE setup
+@CodeVerifier = YC76mtvo0GCXK0uzSx-di5juTj7fbXoXvAUewq1lKPA
+
+# TODO: Investigate Keycloak authorization code exchange failure.
+# Keycloak returns invalid_grant ("Code not valid") and logs
+# "Code already used", even when the token request is executed only once.
+# PKCE challenge generation has been verified.
+
+### Exchange authorization code for tokens
+POST {{KeycloakUrl}}/realms/{{Realm}}/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&client_id={{ClientId}}&code={{AuthorizationCode}}&redirect_uri={{RedirectUri}}&code_verifier={{CodeVerifier}}

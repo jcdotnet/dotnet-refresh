@@ -1,0 +1,48 @@
+{
+  "realm": "SecureApiDemo",
+  "enabled": true,
+
+  "users": [
+    {
+      "username": "demo-user",
+      "enabled": true,
+      "email": "demo@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoPassword123!",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+
+  "clients": [
+    {
+      "clientId": "secure-api-demo-client",
+      "name": "Secure API Demo Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+
+      "redirectUris": [
+        "http://localhost:8765/callback"
+      ],
+
+      "webOrigins": [],
+
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+
+      "defaultClientScopes": [
+        "profile",
+        "email"
+      ]
+    }
+  ]
+}

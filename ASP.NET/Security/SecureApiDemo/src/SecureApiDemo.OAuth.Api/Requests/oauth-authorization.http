@@ -1,0 +1,22 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+# Authorization flow alternatives:
+# Option 1 (HTTP file):  Open the authorization URL in a web browser.
+# Option 2 (PowerShell): Run start-oauth-flow.ps1 to generate PKCE values (shown in the console) and open the browser automatically.
+# Option 3 (Postman): Use Postman to manage the complete flow automatically.
+
+# User: demo-user
+# Password: DemoPassword123!
+
+@KeycloakUrl = http://localhost:8080
+@Realm = SecureApiDemo
+@ClientId = secure-api-demo-client
+@RedirectUri = http://localhost:8765/callback
+
+# PKCE values
+# Run generate-pkce.ps1 and use its Code Challenge and State values (shown in the console along with the code verifier) in the variables below.
+@CodeChallenge = NFjoaaKh_cPpEIImmZMv30tsf3SjRT5G_qPpmz4yy8o
+@State = iLXXMLFBmBXsqYgwcNssn8_H5nmuTayOHfT8-quOwnE
+
+### Authorization Code Flow + PKCE
+GET {{KeycloakUrl}}/realms/{{Realm}}/protocol/openid-connect/auth?client_id={{ClientId}}&response_type=code&redirect_uri={{RedirectUri}}&scope=openid%20profile%20email&code_challenge={{CodeChallenge}}&code_challenge_method=S256&state={{State}}

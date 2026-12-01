@@ -1,0 +1,8 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@KeycloakUrl = http://localhost:8080
+@Realm = SecureApiDemo
+
+### Get OpenID Connect discovery document
+GET {{KeycloakUrl}}/realms/{{Realm}}/.well-known/openid-configuration
+Accept: application/json

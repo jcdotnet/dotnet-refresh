@@ -6,9 +6,19 @@
   <Folder Name="/exercises/Jwt/">
     <File Path="exercises/Jwt/Exercise.md" />
   </Folder>
+  <Folder Name="/exercises/OAuth/">
+    <File Path="exercises/OAuth/Exercise.md" />
+  </Folder>
+  <Folder Name="/infrastructure/">
+    <File Path="infrastructure/compose.yaml" />
+  </Folder>
+  <Folder Name="/infrastructure/keycloak/">
+    <File Path="infrastructure/keycloak/realm-export.json" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/SecureApiDemo.Cookies.Api/SecureApiDemo.Cookies.Api.csproj" />
     <Project Path="src/SecureApiDemo.Jwt.Api/SecureApiDemo.Jwt.Api.csproj" Id="4cc0c8dd-c75c-428f-bb31-e0000a0935e0" />
+    <Project Path="src/SecureApiDemo.OAuth.Api/SecureApiDemo.OAuth.Api.csproj" Id="65c0970d-6c85-4971-9019-ebf2651168f6" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SecureApiDemo.Tests/SecureApiDemo.Tests.csproj" />
