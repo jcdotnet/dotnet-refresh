@@ -1,0 +1,40 @@
+@AspNetCoreIdentityDemo.Api_HostAddress = https://localhost:7283
+
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### 200 OK
+
+POST {{AspNetCoreIdentityDemo.Api_HostAddress}}/auth/register
+Accept: application/json
+Content-type: application/json
+
+{
+  "username": "john",
+  "email": "john@example.com",
+  "password": "John123!"
+}
+
+### 400 Bad Request (email taken)
+
+POST {{AspNetCoreIdentityDemo.Api_HostAddress}}/auth/register
+Accept: application/json
+Content-type: application/json
+
+{
+  "username": "jane",
+  "email": "john@example.com",
+  "password": "Jane123!"
+}
+
+### 400 Bad Request (invalid password)
+
+POST {{AspNetCoreIdentityDemo.Api_HostAddress}}/auth/register
+Accept: application/json
+Content-type: application/json
+
+{
+  "username": "jane",
+  "email": "jane@example.com",
+  "password": "Jane123"
+}

@@ -1,0 +1,27 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@AspNetCoreIdentityDemo.Api_HostAddress = https://localhost:7283
+
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### 200 OK with the access token in the response body
+
+POST {{AspNetCoreIdentityDemo.Api_HostAddress}}/auth/login
+Accept: application/json
+Content-type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "John123!"
+}
+
+### 200 OK with the access token in the response body
+
+POST {{AspNetCoreIdentityDemo.Api_HostAddress}}/auth/login
+Accept: application/json
+Content-type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Admin123!"
+}

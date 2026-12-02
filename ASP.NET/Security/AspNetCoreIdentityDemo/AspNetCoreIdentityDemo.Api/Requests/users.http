@@ -1,0 +1,32 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@AspNetCoreIdentityDemo.Api_HostAddress = https://localhost:7283
+@accessToken = 
+
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### GET current user (UserManager)
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/api/users/me
+Accept: application/json
+Content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+
+### Get current user (claims)
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/api/users/me/claims
+Accept: application/json
+Content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get user by Id
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/api/users/e773533e-1db1-444c-b567-99fa8a509b14
+Accept: application/json
+Content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Get user by email
+GET {{AspNetCoreIdentityDemo.Api_HostAddress}}/api/users/search?email=john@example.com
+Accept: application/json
+Content-type: application/json
+Authorization: Bearer {{accessToken}}
+
