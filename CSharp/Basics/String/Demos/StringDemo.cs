@@ -39,11 +39,22 @@ public class StringDemo
     {
         string hello = "Hello, Beautiful World!";
 
+        // String immutability: These methods return new strings
+
         Console.WriteLine(hello.ToUpper());
         Console.WriteLine(hello.ToLower());
 
-        Console.WriteLine(hello.Substring(7));                  // Beautiful World! 
-        Console.WriteLine(hello.Substring(7, 9));               // Beautiful
+        // Substrings and slices
+        #pragma warning disable
+        Console.WriteLine(hello.Substring(0, 5));       // Hello
+        Console.WriteLine(hello.Substring(7));          // Beautiful World! 
+        Console.WriteLine(hello.Substring(7, 9));       // Beautiful
+        #pragma warning restore
+
+        // Indices and Ranges (C# 8.0)
+        Console.WriteLine(hello[..5]);       // Hello
+        Console.WriteLine(hello[7..]);       // Beautiful World!
+        Console.WriteLine(hello[7..16]);     // Beautiful
 
         Console.WriteLine(hello.Replace('H', 'B'));             // Bello, Beautiful World!
         Console.WriteLine(hello.Replace('o', 'x'));             // Hellx, Beautiful Wxrld!
@@ -52,6 +63,9 @@ public class StringDemo
         Console.WriteLine(hello.Insert(7, "Super"));                            // Hello, SuperBeautiful World!
         Console.WriteLine(hello.Insert(hello.IndexOf("Beautiful"), "Super"));   // Hello, SuperBeautiful World!
         Console.WriteLine(hello.Remove(7, 10));                                 // Hello, World!
+
+        // Original string has not changed
+        Console.WriteLine(hello);           // "Hello, Beautiful World!"
     }
 
     public static void SplittingAndJoiningDemo()
