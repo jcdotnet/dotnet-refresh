@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Exercise.md" />
+  </Folder>
+  <Project Path="CoreWcfSoapDemo.Client/CoreWcfSoapDemo.Client.csproj" />
+  <Project Path="CoreWcfSoapDemo.Server/CoreWcfSoapDemo.Server.csproj" />
+</Solution>
