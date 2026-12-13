@@ -1,0 +1,1 @@
+﻿Examples based on Microsoft Official Course 2071B (Querying Microsoft SQL Server 2000 with Transact-SQL).
