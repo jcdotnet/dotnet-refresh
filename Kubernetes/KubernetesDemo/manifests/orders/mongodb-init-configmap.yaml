@@ -1,0 +1,95 @@
+apiVersion: v1
+data:
+  db-init.js: "var orders = [\r\n    {\r\n        \"_id\": \"4d9b6010-48e6-4a0e-bd4e-461c85c32c1d\",\r\n
+    \       \"OrderId\": \"4d9b6010-48e6-4a0e-bd4e-461c85c32c1d\",\r\n        \"UserId\":
+    \"c32f8b42-60e6-4c02-90a7-9143ab37189f\",\r\n        \"OrderDate\": \"2050-10-20T08:00:00\",\r\n
+    \       \"TotalAmount\": 2799.98,\r\n        \"OrderItems\": [\r\n            {\r\n
+    \               \"ProductId\": \"1a9df78b-3f46-4c3d-9f2a-1b9f69292a77\",\r\n                \"UnitPrice\":
+    1299.99,\r\n                \"Quantity\": 1,\r\n                \"TotalPrice\":
+    1299.99\r\n            },\r\n            {\r\n                \"ProductId\": \"2c8e8e7c-97a3-4b11-9a1b-4dbe681cfe17\",\r\n
+    \               \"UnitPrice\": 1499.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 1499.99\r\n            }\r\n        ]\r\n    },\r\n
+    \   {\r\n        \"_id\": \"62c2fb9c-b36e-497e-b0b7-f07c6c3c22b2\",\r\n        \"OrderId\":
+    \"62c2fb9c-b36e-497e-b0b7-f07c6c3c22b2\",\r\n        \"UserId\": \"8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5\",\r\n
+    \       \"OrderDate\": \"2050-10-21T09:00:00\",\r\n        \"TotalAmount\": 969.95,\r\n
+    \       \"OrderItems\": [\r\n            {\r\n                \"ProductId\": \"3f3e8b3a-4a50-4cd0-8d8e-1e178ae2cfc1\",\r\n
+    \               \"UnitPrice\": 249.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 249.99\r\n            },\r\n            {\r\n
+    \               \"ProductId\": \"4c9b6f71-6c5d-485f-8db2-58011a236b63\",\r\n                \"UnitPrice\":
+    179.99,\r\n                \"Quantity\": 4,\r\n                \"TotalPrice\":
+    719.96\r\n            }\r\n        ]\r\n    },\r\n    {\r\n        \"_id\": \"e3f6d6b7-bc84-48e3-8d22-961e1e084f0e\",\r\n
+    \       \"OrderId\": \"e3f6d6b7-bc84-48e3-8d22-961e1e084f0e\",\r\n        \"UserId\":
+    \"8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5\",\r\n        \"OrderDate\": \"2050-10-22T10:00:00\",\r\n
+    \       \"TotalAmount\": 5499.88,\r\n        \"OrderItems\": [\r\n            {\r\n
+    \               \"ProductId\": \"3f3e8b3a-4a50-4cd0-8d8e-1e178ae2cfc1\",\r\n                \"UnitPrice\":
+    249.99,\r\n                \"Quantity\": 10,\r\n                \"TotalPrice\":
+    2499.90\r\n            },\r\n            {\r\n                \"ProductId\": \"2c8e8e7c-97a3-4b11-9a1b-4dbe681cfe17\",\r\n
+    \               \"UnitPrice\": 1499.99,\r\n                \"Quantity\": 2,\r\n
+    \               \"TotalPrice\": 2999.98\r\n            }\r\n        ]\r\n    },\r\n
+    \   {\r\n        \"_id\": \"af168b29-b6c5-45ed-a4f1-19c04f368d1a\",\r\n        \"OrderId\":
+    \"af168b29-b6c5-45ed-a4f1-19c04f368d1a\",\r\n        \"UserId\": \"8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5\",\r\n
+    \       \"OrderDate\": \"2050-10-23T11:00:00\",\r\n        \"TotalAmount\": 5039.94,\r\n
+    \       \"OrderItems\": [\r\n            {\r\n                \"ProductId\": \"4c9b6f71-6c5d-485f-8db2-58011a236b63\",\r\n
+    \               \"UnitPrice\": 179.99,\r\n                \"Quantity\": 3,\r\n
+    \               \"TotalPrice\": 539.97\r\n            },\r\n            {\r\n
+    \               \"ProductId\": \"2c8e8e7c-97a3-4b11-9a1b-4dbe681cfe17\",\r\n                \"UnitPrice\":
+    1499.99,\r\n                \"Quantity\": 3,\r\n                \"TotalPrice\":
+    4499.97\r\n            }\r\n        ]\r\n    },\r\n    {\r\n        \"_id\": \"3a0e5c1a-446e-4e0c-90dc-b87e0576cf36\",\r\n
+    \       \"OrderId\": \"3a0e5c1a-446e-4e0c-90dc-b87e0576cf36\",\r\n        \"UserId\":
+    \"8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5\",\r\n        \"OrderDate\": \"2050-10-24T12:00:00\",\r\n
+    \       \"TotalAmount\": 6679.94,\r\n        \"OrderItems\": [\r\n            {\r\n
+    \               \"ProductId\": \"1a9df78b-3f46-4c3d-9f2a-1b9f69292a77\",\r\n                \"UnitPrice\":
+    1299.99,\r\n                \"Quantity\": 5,\r\n                \"TotalPrice\":
+    6499.95\r\n            },\r\n            {\r\n                \"ProductId\": \"4c9b6f71-6c5d-485f-8db2-58011a236b63\",\r\n
+    \               \"UnitPrice\": 179.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 179.99\r\n            }\r\n        ]\r\n    },\r\n
+    \   {\r\n        \"_id\": \"a07e908e-57b1-49f0-b18e-4860b0948cf2\",\r\n        \"OrderId\":
+    \"a07e908e-57b1-49f0-b18e-4860b0948cf2\",\r\n        \"UserId\": \"8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5\",\r\n
+    \       \"OrderDate\": \"2050-10-25T13:00:00\",\r\n        \"TotalAmount\": 859.96,\r\n
+    \       \"OrderItems\": [\r\n            {\r\n                \"ProductId\": \"3f3e8b3a-4a50-4cd0-8d8e-1e178ae2cfc1\",\r\n
+    \               \"UnitPrice\": 249.99,\r\n                \"Quantity\": 2,\r\n
+    \               \"TotalPrice\": 499.98\r\n            },\r\n            {\r\n
+    \               \"ProductId\": \"4c9b6f71-6c5d-485f-8db2-58011a236b63\",\r\n                \"UnitPrice\":
+    179.99,\r\n                \"Quantity\": 2,\r\n                \"TotalPrice\":
+    359.98\r\n            }\r\n        ]\r\n    },\r\n    {\r\n        \"_id\": \"b8f3fbfc-5648-40f8-bb51-f158b32f77d9\",\r\n
+    \       \"OrderId\": \"b8f3fbfc-5648-40f8-bb51-f158b32f77d9\",\r\n        \"UserId\":
+    \"c32f8b42-60e6-4c02-90a7-9143ab37189f\",\r\n        \"OrderDate\": \"2050-10-26T14:00:00\",\r\n
+    \       \"TotalAmount\": 2849.97,\r\n        \"OrderItems\": [\r\n            {\r\n
+    \               \"ProductId\": \"1a9df78b-3f46-4c3d-9f2a-1b9f69292a77\",\r\n                \"UnitPrice\":
+    1299.99,\r\n                \"Quantity\": 2,\r\n                \"TotalPrice\":
+    2599.98\r\n            },\r\n            {\r\n                \"ProductId\": \"3f3e8b3a-4a50-4cd0-8d8e-1e178ae2cfc1\",\r\n
+    \               \"UnitPrice\": 249.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 249.99\r\n            }\r\n        ]\r\n    },\r\n
+    \   {\r\n        \"_id\": \"c6a05e2e-81c0-4a43-80d1-8fd6936318e2\",\r\n        \"OrderId\":
+    \"c6a05e2e-81c0-4a43-80d1-8fd6936318e2\",\r\n        \"UserId\": \"c32f8b42-60e6-4c02-90a7-9143ab37189f\",\r\n
+    \       \"OrderDate\": \"2050-10-27T15:00:00\",\r\n        \"TotalAmount\": 9499.94,\r\n
+    \       \"OrderItems\": [\r\n            {\r\n                \"ProductId\": \"5d7e36bf-65c3-4a71-bf97-740d561d8b65\",\r\n
+    \               \"UnitPrice\": 1999.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 1999.99\r\n            },\r\n            {\r\n
+    \               \"ProductId\": \"2c8e8e7c-97a3-4b11-9a1b-4dbe681cfe17\",\r\n                \"UnitPrice\":
+    1499.99,\r\n                \"Quantity\": 5,\r\n                \"TotalPrice\":
+    7499.95\r\n            }\r\n        ]\r\n    },\r\n    {\r\n        \"_id\": \"d66c9b87-0f4b-482d-b87b-fc5b96b59871\",\r\n
+    \       \"OrderId\": \"d66c9b87-0f4b-482d-b87b-fc5b96b59871\",\r\n        \"UserId\":
+    \"c32f8b42-60e6-4c02-90a7-9143ab37189f\",\r\n        \"OrderDate\": \"2050-10-28T16:00:00\",\r\n
+    \       \"TotalAmount\": 2999.98,\r\n        \"OrderItems\": [\r\n            {\r\n
+    \               \"ProductId\": \"2c8e8e7c-97a3-4b11-9a1b-4dbe681cfe17\",\r\n                \"UnitPrice\":
+    1499.99,\r\n                \"Quantity\": 1,\r\n                \"TotalPrice\":
+    1499.99\r\n            },\r\n            {\r\n                \"ProductId\": \"5d7e36bf-65c3-4a71-bf97-740d561d8b65\",\r\n
+    \               \"UnitPrice\": 1499.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 1499.99\r\n            }\r\n        ]\r\n    },\r\n
+    \   {\r\n        \"_id\": \"e2a3ff6b-ba0e-463e-bc07-aa4421317a53\",\r\n        \"OrderId\":
+    \"e2a3ff6b-ba0e-463e-bc07-aa4421317a53\",\r\n        \"UserId\": \"c32f8b42-60e6-4c02-90a7-9143ab37189f\",\r\n
+    \       \"OrderDate\": \"2024-03-01T17:00:00\",\r\n        \"TotalAmount\": 9679.26,\r\n
+    \       \"OrderItems\": [\r\n            {\r\n                \"ProductId\": \"5d7e36bf-65c3-4a71-bf97-740d561d8b65\",\r\n
+    \               \"UnitPrice\": 1999.99,\r\n                \"Quantity\": 3,\r\n
+    \               \"TotalPrice\": 5999.97\r\n            },\r\n            {\r\n
+    \               \"ProductId\": \"6a14f510-72c1-42c8-9a5a-8ef8f3f45a0d\",\r\n                \"UnitPrice\":
+    49.99,\r\n                \"Quantity\": 7,\r\n                \"TotalPrice\":
+    3499.3\r\n            },\r\n            {\r\n                \"ProductId\": \"4c9b6f71-6c5d-485f-8db2-58011a236b63\",\r\n
+    \               \"UnitPrice\": 179.99,\r\n                \"Quantity\": 1,\r\n
+    \               \"TotalPrice\": 179.99\r\n            }\r\n        ]\r\n    }\r\n];\r\n//console.log(orders);\r\nvar
+    db = db.getSiblingDB(\"OrdersDatabase\");\r\n\r\ndb.orders.insertMany(orders);"
+kind: ConfigMap
+metadata:
+  name: mongodb-init
+  namespace: ecommerce

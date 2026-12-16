@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-config
+  namespace: ecommerce
+data:
+  MONGODB_HOST: "mongodb"
+  MONGODB_PORT: "27017"
+  MONGODB_DATABASE: "OrdersDatabase"
+  RABBITMQ_HOST: "rabbitmq"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_PRODUCTS_EXCHANGE: "products.exchange"
+  RABBITMQ_USERS_EXCHANGE: "users.exchange"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
