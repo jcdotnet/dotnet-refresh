@@ -66,7 +66,8 @@ users-microservice   ClusterIP   10.99.81.159   <none>        8080/TCP   9m53s
 kubectl port-forward service/users-microservice 8080:8080 -n ecommerce
 Forwarding from 127.0.0.1:8080 -> 8080
 Forwarding from [::1]:8080 -> 8080
-# Now, we can open the browser and call GET http://localhost:8080/api/users/{userId}
+# Now, we can open the browser and call GET http://localhost:8080/api/users/99999999-9999-9999-9999-999999999999
+# Response: 404 (user not found)
 ```
 
 - Same with products and orders

@@ -44,11 +44,10 @@ INSERT 0 2
 LOG:  database system is ready to accept connections
 
 kubectl exec deployment/postgres -n ecommerce -- psql -U postgres -d ecommerceusers -c 'SELECT * FROM public."Users";'
-                UserId                | UserName |     Email      | Password | Gender 
---------------------------------------+----------+----------------+----------+--------
-c32f8b42-60e6-4c02-90a7-9143ab37189f | John Doe | john@email.com | John123! | Male
-8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5 | Jane Doe | jane@email.com | Jane123! | Female
-# Passwords are stored in plain text for this demo
+                UserId                |            ExternalUserId            | UserName |          Email           | Gender 
+--------------------------------------+--------------------------------------+----------+--------------------------+--------
+ 93b4eeb8-c985-4696-8989-a901c45fcf36 | 0d260ed8-84a3-40a0-b401-352b1ea7e6d7 | John Doe | john@josecarlosroman.com | Male
+ 4d9353f0-2c91-4535-b52d-cde3a2efd077 | 2be8701b-3330-4595-89ed-ef1948cc11ee | Jane Doe | jane@josecarlosroman.com | Female
 ```
 
 - Restarted the database Pod to verify that data persists
@@ -59,8 +58,8 @@ NAME                        READY   STATUS    RESTARTS   AGE
 postgres-7b695d7bdd-vwr2c   1/1     Running   0          36s
 
 kubectl exec deployment/postgres -n ecommerce -- psql -U postgres -d ecommerceusers -c 'SELECT * FROM public."Users";'
-                UserId                | UserName |     Email      | Password | Gender 
---------------------------------------+----------+----------------+----------+--------
- c32f8b42-60e6-4c02-90a7-9143ab37189f | John Doe | john@email.com | John123! | Male
- 8ff22c7d-18c7-4ef0-a0ac-988ecb2ac7f5 | Jane Doe | jane@email.com | Jane123! | Female
+                UserId                |            ExternalUserId            | UserName |          Email           | Gender 
+--------------------------------------+--------------------------------------+----------+--------------------------+--------
+ 93b4eeb8-c985-4696-8989-a901c45fcf36 | 0d260ed8-84a3-40a0-b401-352b1ea7e6d7 | John Doe | john@josecarlosroman.com | Male
+ 4d9353f0-2c91-4535-b52d-cde3a2efd077 | 2be8701b-3330-4595-89ed-ef1948cc11ee | Jane Doe | jane@josecarlosroman.com | Female
 ```

@@ -81,7 +81,8 @@ products-c8f68f79f    0         0         0       19h
 
 - Deployed a non-existent image version (eg.: 9.9.9) to simulate a failed application update
 ```powershell
-kubectl apply -f manifests/products/products-deployment.yaml
+# kubectl apply triggers a rollout when the Pod template changes
+kubectl apply -f manifests/products/products-deployment.yaml 
 kubectl rollout status deployment/products -n ecommerce --timeout=30s
 Waiting for deployment "products" rollout to finish: 1 old replicas are pending termination...
 error: timed out waiting for the condition

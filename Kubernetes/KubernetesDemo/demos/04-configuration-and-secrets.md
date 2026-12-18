@@ -35,7 +35,8 @@ POSTGRES_PORT: "5433"
 
 kubectl exec deployment/users -n ecommerce -- printenv POSTGRES_PORT
 5432
-# Updating a ConfigMap does not automatically update environment variables in running containers
+# Updating a ConfigMap does not automatically update environment variables in running Pods
+# Therefore, we need to restart the Deployment to apply the updated configuration
 kubectl rollout restart deployment/users -n ecommerce
 kubectl exec deployment/users -n ecommerce -- printenv POSTGRES_PORT
 5433
